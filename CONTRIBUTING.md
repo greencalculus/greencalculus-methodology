@@ -8,7 +8,7 @@ datasets, and GHG Protocol alignment documentation behind GreenCalculus. It is o
 
 - **Correct a factor** — if an emission factor is outdated, mis-sourced, or wrong, open an
   [issue](../../issues) or PR with the corrected value **and a link to the authoritative
-  source** (GHG Protocol, IPCC AR6, DEFRA, IEA/Ember, national inventory, etc.).
+  source** (GHG Protocol, IPCC AR6, DEFRA, Ember, national inventory, etc.).
 - **Add a source** — point us to a published dataset or standard we should incorporate.
 - **Clarify methodology** — flag anything ambiguous in a formula, boundary, or allocation choice.
 - **Documentation** — fix typos, broken links, or unclear explanations.

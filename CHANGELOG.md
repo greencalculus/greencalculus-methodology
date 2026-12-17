@@ -1,47 +1,40 @@
-# Changelog — GreenCalculus Methodology Dataset
+# Changelog
 
-All methodology and dataset changes are documented here.
-Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
-Versioning follows CalVer: `YYYY.N` (e.g. `2026.1`).
+## 2026.2 (17 December 2026)
 
-A **breaking change** is any factor value change > 5%, or any
-change to scope definitions, GWP basis, or calculation architecture.
+The data files are now built from the live API and refreshed weekly. Please stop using the files from 2026.1.
 
----
+### Figures that were wrong in 2026.1
 
-## [2026.1] — 2026-05-10
+| Figure | In 2026.1 | Correct |
+|---|---|---|
+| LPG, per tonne | 2.9387 kg CO₂e, 1,000 times too low | [2,939.36 kg CO₂e](https://verify.greencalculus.com/fuels.gbr.lpg.tonne) in the UK's 2026 factors |
+| Warming basis of the UK fuel and electricity factors | AR6 | AR5 |
+| Methane, AR5 | 25 (the AR4 value) | [28](https://verify.greencalculus.com/gwp.CH4_fossil.ar5_100) |
+| Methane from biogenic sources, AR6 | 27.9 | [27.0](https://verify.greencalculus.com/gwp.CH4_biogenic.ar6_100) |
+| SF₆, AR6 | 25,200 | [24,300](https://verify.greencalculus.com/gwp.SF6.ar6_100) |
+| HFC-134a, AR5 | 1,430 (AR4) | [1,300](https://verify.greencalculus.com/gwp.HFC_134a.ar5_100) |
+| HFC-143a, AR5 | 4,470 (AR4) | [4,800](https://verify.greencalculus.com/gwp.HFC_143a.ar5_100) |
+| HFC-152a, AR5 | 124 (AR4) | [138](https://verify.greencalculus.com/gwp.HFC_152a.ar5_100) |
+| HFC-245fa, AR5 | 1,030 (AR4) | [858](https://verify.greencalculus.com/gwp.HFC_245fa.ar5_100) |
+| GHG Protocol Corporate Standard | "2026 revision" | The 2004 Revised Edition is still current |
 
-### Added
-- Initial public release of the GreenCalculus methodology dataset
-- `METHODOLOGY.md` — formal white-paper-style methodology document
-- `EMISSION-FACTORS.md` — human-readable factor catalogue
-- `data/gwp-values.json` — IPCC AR6 GWP-100 values for 16 gases
-- `data/emission-factors.json` — Scope 1 stationary combustion (12 fuels) and Scope 2 electricity (15 countries)
-- `data/emission-factors.csv` — spreadsheet-friendly version of emission factors
-- `standards/ghg-protocol-corporate.md` — GHG Protocol Corporate Standard alignment
-- `standards/ghg-protocol-scope3.md` — GHG Protocol Scope 3 Standard alignment
-- `standards/ghg-protocol-lsr-2026.md` — Land Sector and Removals Standard (2026) alignment
-- `standards/ipcc-ar6.md` — IPCC AR6 GWP basis documentation
-- `standards/iea-2026.md` — IEA 2026 grid factor source documentation
-- `schema-examples/webapplication.json` — WebApplication JSON-LD template
-- `schema-examples/dataset.json` — Dataset JSON-LD template
-- `schema-examples/howto.json` — HowTo JSON-LD template
-- `CITATION.cff` — BibTeX/APA citation file
+The rise in fossil methane's warming potential from AR5 to AR6 was given as 19%. From 28 to 29.8 it is about 6%.
 
-### Methodology positions established
-- GWP basis: IPCC AR6 GWP-100 (supersedes AR5)
-- CH4 fossil GWP: 29.8 (was 25 under AR5 — +19.2%)
-- CH4 biogenic GWP: 27.9 (was 25 under AR5 — +11.6%)
-- Biogenic CO2 excluded from Scope 1 headline per GHG Protocol
-- Organisational boundary default: operational control approach
-- Land sector: GHG Protocol LSR 2026 adopted (published 30 Jan 2026)
+### Changed
 
----
+- UK fuels and electricity move from the 2024 factors to 2026. Electricity goes from 0.20707 to 0.13096 kg CO₂e per kWh.
+- Grid factors credited to the IEA are replaced by figures each country publishes.
+- Each row now has its source cell, retrieval date, licence and a link to check it. The CSV columns `source_year` and `notes` are gone, and the JSON is one flat list.
+- `gwp-values.json` links to each value and no longer lists them, because the IPCC's terms don't allow its tables to be republished as a data file.
+- `METHODOLOGY.md` and the notes in `standards/` are rewritten to match the site.
 
-## Future releases
+### Removed
 
-Planned for 2026.2 (Q3 2026):
-- Scope 3 Category 6 (business travel) factors — air, rail, hotel
-- Scope 3 Category 7 (employee commuting) factors
-- Additional grid emission factors (Middle East, Africa expansion)
-- UK DESNZ 2025 factors when published
+- Values for China, India, Brazil and South Africa: their publishers' terms don't allow it, or we couldn't confirm them. The files link to the figures.
+- The EU average and Malaysia, for which the API has no location-based figure.
+- `standards/iea-2026.md`.
+
+## 2026.1 (10 May 2026)
+
+First release.

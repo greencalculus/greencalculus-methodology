@@ -1,64 +1,20 @@
-# GHG Protocol Scope 3 Standard — GreenCalculus Alignment
+# GHG Protocol Scope 3 Standard
 
-**Standard:** GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard  
-**Administered by:** WRI / WBCSD  
-**Version in use:** 2011 (current as of 2026)  
-**Standard URL:** https://ghgprotocol.org/scope-3-standard  
-**GreenCalculus stack layer:** Layer 1 — Core Accounting Framework
+**Edition:** 2011, still current. **Publishers:** WRI and WBCSD.
 
----
-
-## The 15 Scope 3 Categories
-
-| # | Category | Direction |
-|---|---|---|
-| 1 | Purchased goods and services | Upstream |
-| 2 | Capital goods | Upstream |
-| 3 | Fuel and energy-related activities | Upstream |
-| 4 | Upstream transportation and distribution | Upstream |
-| 5 | Waste generated in operations | Upstream |
-| 6 | Business travel | Upstream |
-| 7 | Employee commuting | Upstream |
-| 8 | Upstream leased assets | Upstream |
-| 9 | Downstream transportation and distribution | Downstream |
-| 10 | Processing of sold products | Downstream |
-| 11 | Use of sold products | Downstream |
-| 12 | End-of-life treatment of sold products | Downstream |
-| 13 | Downstream leased assets | Downstream |
-| 14 | Franchises | Downstream |
-| 15 | Investments | Downstream |
-
----
-
-## How GreenCalculus applies it
-
-Each GreenCalculus Scope 3 calculator is tagged to one of the 15
-categories above. Calculator pages display the category number and
-name prominently so users can map outputs directly to their
-corporate inventory.
-
-### Calculation approaches supported
-
-GreenCalculus calculators implement one or more of the four
-GHG Protocol Scope 3 calculation approaches:
-
-- **Spend-based** — expenditure × EEIO emission factor
-- **Average-data** — quantity × average emission factor
-- **Supplier-specific** — actual supplier data (where available)
-- **Hybrid** — combination of the above
-
-The approach used is disclosed on every calculator page.
-
----
-
-## Key documents
-
-| Document | URL |
+| Upstream | Downstream |
 |---|---|
-| Scope 3 Standard (full text) | https://ghgprotocol.org/scope-3-standard |
-| Scope 3 Evaluator tool | https://ghgprotocol.org/scope-3-evaluator |
-| Technical Guidance for Categories | https://ghgprotocol.org/scope-3-technical-calculation-guidance |
+| 1. Purchased goods and services | 9. Downstream transportation and distribution |
+| 2. Capital goods | 10. Processing of sold products |
+| 3. Fuel- and energy-related activities | 11. Use of sold products |
+| 4. Upstream transportation and distribution | 12. End-of-life treatment of sold products |
+| 5. Waste generated in operations | 13. Downstream leased assets |
+| 6. Business travel | 14. Franchises |
+| 7. Employee commuting | 15. Investments |
+| 8. Upstream leased assets | |
 
----
+A spend-based result is a first estimate. Replace it with quantities, then with supplier data, for the categories that matter most.
 
-*Not an official WRI/WBCSD publication.*
+Full page: [greencalculus.com/standards/ghg-protocol-scope-3-standard](https://greencalculus.com/standards/ghg-protocol-scope-3-standard/) · The standard: [ghgprotocol.org](https://ghgprotocol.org/corporate-value-chain-scope-3-standard)
+
+*Not a WRI or WBCSD publication.*

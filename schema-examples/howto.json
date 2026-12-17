@@ -1,7 +1,7 @@
 {
   "_meta": {
     "title": "HowTo JSON-LD Template — GreenCalculus",
-    "description": "Schema.org HowTo structured data template for GreenCalculus guide pages. Enables rich results for step-by-step reporting walkthroughs.",
+    "description": "Schema.org HowTo structured data template for GreenCalculus guide pages. Google stopped showing HowTo rich results in 2023; the markup still describes the steps to other readers.",
     "docs": "https://schema.org/HowTo",
     "greencalculus_reference": "https://greencalculus.com/guides/"
   },

@@ -1,130 +1,95 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/greencalculus/.github/main/profile/assets/greencalculus-logo.png" width="72" height="72" alt="GreenCalculus" />
+<img src="https://raw.githubusercontent.com/greencalculus/.github/main/profile/assets/greencalculus-logo.png" width="72" height="72" alt="GreenCalculus logo" />
 
-# GreenCalculus Methodology & Emission Factor Dataset
+# GreenCalculus methodology
 
-### The transparent, citable source for our carbon-accounting math.
+### How a GreenCalculus figure is worked out, and where each number in it comes from.
 
-[greencalculus.com](https://greencalculus.com) · [Standards](https://github.com/greencalculus/greencalculus-standards) · [Live demos](https://greencalculus.github.io/greencalculus-calculator-demo/) · [**Cite this repo**](https://github.com/greencalculus/greencalculus-methodology/blob/main/CITATION.cff)
-
-![GHG Protocol](https://img.shields.io/badge/GHG_Protocol-Corporate_·_Scope_3_·_LSR_2026-04BF62?style=flat-square)
-![IPCC AR6](https://img.shields.io/badge/IPCC_AR6-GWP--100-04BF62?style=flat-square)
-![Dataset](https://img.shields.io/badge/Dataset-CalVer_2026.1-04BF62?style=flat-square)
-![License: MIT](https://img.shields.io/badge/License-MIT-04BF62?style=flat-square)
+[Methodology pages](https://greencalculus.com/methodology/) · [How we check data](https://greencalculus.com/governance/) · [API](https://greencalculus.com/developers/) · [Changelog](CHANGELOG.md)
 
 </div>
 
 ---
 
-**The formal methodology, emission factor datasets, and GHG Protocol
-alignment documentation underpinning [GreenCalculus.com](https://greencalculus.com).**
+[**`METHODOLOGY.md`**](METHODOLOGY.md) sets out the rules behind our carbon calculators: the standards we follow, which global warming potentials apply when, how factors are chosen and how a change is recorded. The files in `data/` are a small worked set, rebuilt every week from the [live API](https://greencalculus.com/developers/), so they carry the same figures as the site.
 
-Built for sustainability officers, CSRD compliance teams, ESG auditors,
-and academic researchers who need a transparent, citable source for
-carbon accounting methodology.
+> **Used version 2026.1?** Please replace it. Several of its figures were wrong, including LPG per tonne, which was 1,000 times too low. The [changelog](CHANGELOG.md) lists them.
 
-→ **[Cite this repository](https://github.com/greencalculus/greencalculus-methodology/blob/main/CITATION.cff)**
-— GitHub renders a one-click BibTeX/APA export in the sidebar.
+## The worked set
 
----
+Open any row to see the publisher, the exact cell or page it was read from and its licence.
 
-## What's in this repo
+<!-- factors:start -->
+Data version 2026.341, updated 2026-12-15.
 
-### 📄 Core documents
-| File | Description |
+**Fuels burned in the UK (scope 1)**
+
+| | Value | Unit | Warming basis | Publisher |
+|---|---:|---|---|---|
+| [Natural gas (gross CV)](https://verify.greencalculus.com/fuels.gbr.natural_gas.kwh_gcv) | 0.18231 | kg CO2e per kWh | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Natural gas (net CV)](https://verify.greencalculus.com/fuels.gbr.natural_gas.kwh_ncv) | 0.20199 | kg CO2e per kWh | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Natural gas (volume)](https://verify.greencalculus.com/fuels.gbr.natural_gas.m3) | 2.02633 | kg CO2e per m3 | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Diesel, average biofuel blend](https://verify.greencalculus.com/fuels.gbr.diesel_average_biofuel_blend.litre) | 2.58354 | kg CO2e per litre | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Petrol, average biofuel blend](https://verify.greencalculus.com/fuels.gbr.petrol_average_biofuel_blend.litre) | 2.075 | kg CO2e per litre | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [LPG (volume)](https://verify.greencalculus.com/fuels.gbr.lpg.litre) | 1.55713 | kg CO2e per litre | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [LPG (mass)](https://verify.greencalculus.com/fuels.gbr.lpg.tonne) | 2939.36095 | kg CO2e per tonne | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Coal, industrial](https://verify.greencalculus.com/fuels.gbr.coal_industrial.tonne) | 2415.03994 | kg CO2e per tonne | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Coal, domestic](https://verify.greencalculus.com/fuels.gbr.coal_domestic.tonne) | 2904.95234 | kg CO2e per tonne | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Fuel oil](https://verify.greencalculus.com/fuels.gbr.fuel_oil.litre) | 3.17492 | kg CO2e per litre | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Kerosene (burning oil)](https://verify.greencalculus.com/fuels.gbr.burning_oil.litre) | 2.54016 | kg CO2e per litre | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [Wood chips, methane and nitrous oxide only](https://verify.greencalculus.com/fuels.gbr.bio.wood_chips.tonne) | 45.05983 | kg CO2e per tonne | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+
+**Grid electricity, location-based (scope 2)**
+
+| | Value | Unit | Warming basis | Publisher |
+|---|---:|---|---|---|
+| [United Kingdom](https://verify.greencalculus.com/grid.gbr.electricity.location_based) | 0.13096 | kg CO2e per kWh | AR5 GWP-100 | Department for Energy Security and Net Zero (DESNZ) |
+| [United States](https://verify.greencalculus.com/grid.usa.national.location_based) | 0.349667 | kg CO2e per kWh | AR5 GWP-100 | US Environmental Protection Agency (EPA) |
+| [Germany](https://verify.greencalculus.com/grid.deu.electricity.location_based) | 0.353 | kg CO2 per kWh | CO2 only | Umweltbundesamt (UBA, German Environment Agency) |
+| [France](https://verify.greencalculus.com/grid.fra.electricity.location_based) | 0.035 | kg CO2e per kWh | not stated | Agence de la transition écologique (ADEME) |
+| [Australia](https://verify.greencalculus.com/grid.aus.electricity.location_based) | 0.59 | kg CO2e per kWh | AR5 GWP-100 | Department of Climate Change, Energy, the Environment and Water (DCCEEW), Australian Government |
+| [Singapore](https://verify.greencalculus.com/grid.sgp.electricity.location_based) | 0.404 | kg CO2 per kWh | CO2 only | Energy Market Authority of Singapore (EMA) |
+| [Japan](https://verify.greencalculus.com/grid.jpn.electricity.location_based) | 0.423 | kg CO2 per kWh | CO2 only | Agency for Natural Resources and Energy (資源エネルギー庁), Ministry of Economy, Trade and Industry (METI), with the Ministry of the Environment |
+| [South Korea](https://verify.greencalculus.com/grid.kor.electricity.location_based) | 0.4173 | kg CO2e per kWh | not stated | Ministry of Climate, Energy and Environment of Korea (기후에너지환경부), with the Greenhouse Gas Inventory and Research Center (GIR); approved by the National GHG Statistics Management Committee |
+| [Canada](https://verify.greencalculus.com/grid.can.electricity.location_based) | 0.110554 | kg CO2e per kWh | AR5 GWP-100 | Environment and Climate Change Canada (ECCC) |
+
+Linked but not republished, because the publisher’s terms don’t allow it or we couldn’t confirm them: [China](https://verify.greencalculus.com/grid.chn.electricity.location_based), [India](https://verify.greencalculus.com/grid.ind.electricity.location_based), [Brazil](https://verify.greencalculus.com/grid.bra.electricity.location_based), [South Africa](https://verify.greencalculus.com/grid.zaf.electricity.location_based).
+<!-- factors:end -->
+
+Some countries publish CO₂ only and others CO₂e. We keep what the publisher printed, so check the unit before comparing two countries.
+
+## Use it
+
+```python
+import pandas as pd
+df = pd.read_csv("https://raw.githubusercontent.com/greencalculus/greencalculus-methodology/main/data/emission-factors.csv")
+```
+
+For any other factor, ask the API. Looking one up needs no key:
+
+```bash
+curl "https://api.greencalculus.com/v1/factors?key_prefix=grid.sgp.electricity.location_based&limit=1"
+```
+
+| File | What it holds |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | White-paper-style formal methodology — GWP basis, scope definitions, calculation architecture, data provenance |
-| [`CITATION.cff`](CITATION.cff) | Cite this repository in BibTeX or APA with one click |
-| [`CHANGELOG.md`](CHANGELOG.md) | Full record of methodology and factor changes by version |
+| [`data/emission-factors.csv`](data/emission-factors.csv) · [`.json`](data/emission-factors.json) | The worked set, with the source, cell, licence and a link to check each value |
+| [`data/gwp-values.json`](data/gwp-values.json) | Where to read each GWP-100 value for 16 gases: AR5, AR6 and AR6 as corrected. Links, not values |
+| [`standards/`](standards) | How we apply each standard, with a link to the full page |
+| [`schema-examples/`](schema-examples) | JSON-LD templates for calculator, dataset and guide pages |
+| [`build.py`](build.py) | Rebuilds `data/`. It stops if a value falls outside the range its unit allows |
 
-### 📊 Data (`data/`)
-| File | Description |
-|---|---|
-| [`data/gwp-values.json`](data/gwp-values.json) | IPCC AR6 GWP-100 values for 16 gases — machine-readable |
-| [`data/emission-factors.json`](data/emission-factors.json) | Scope 1 (12 fuels) + Scope 2 (15 countries) — JSON |
-| [`data/emission-factors.csv`](data/emission-factors.csv) | Same data — spreadsheet-friendly CSV |
+## Cite it
 
-### 📋 Standards alignment (`standards/`)
-| File | Standard |
-|---|---|
-| [`standards/ghg-protocol-corporate.md`](standards/ghg-protocol-corporate.md) | GHG Protocol Corporate Standard |
-| [`standards/ghg-protocol-scope3.md`](standards/ghg-protocol-scope3.md) | GHG Protocol Scope 3 Standard (15 categories) |
-| [`standards/ghg-protocol-lsr-2026.md`](standards/ghg-protocol-lsr-2026.md) | GHG Protocol Land Sector & Removals Standard (2026) |
-| [`standards/ipcc-ar6.md`](standards/ipcc-ar6.md) | IPCC AR6 GWP-100 basis |
-| [`standards/iea-2026.md`](standards/iea-2026.md) | IEA Global Energy Review 2026 grid factors |
+Use "Cite this repository" in the sidebar. For a single factor, cite its own page (the links in the table), which names the publisher and the data version.
 
-### 🔧 Schema templates (`schema-examples/`)
-| File | Description |
-|---|---|
-| [`schema-examples/webapplication.json`](schema-examples/webapplication.json) | JSON-LD template for carbon calculator pages |
-| [`schema-examples/dataset.json`](schema-examples/dataset.json) | JSON-LD template for emission factor data pages |
-| [`schema-examples/howto.json`](schema-examples/howto.json) | JSON-LD template for reporting guide pages |
+## Licence
 
----
+Code and text: [MIT](LICENSE). Each factor stays under its publisher's licence, named on its row in the data files.
 
-## Key methodology positions
+## Who maintains this
 
-| Topic | Position |
-|---|---|
-| GWP basis | IPCC AR6 GWP-100 |
-| CH₄ (fossil) GWP | 29.8 (AR5 was 25 — +19.2%) |
-| CH₄ (biogenic) GWP | 27.9 |
-| N₂O GWP | 273 |
-| Biogenic CO₂ | Excluded from Scope 1 per GHG Protocol |
-| Org boundary default | Operational control approach |
-| Land sector | GHG Protocol LSR 2026 (published 30 Jan 2026) |
-| Dataset versioning | CalVer — `YYYY.N` |
+[Jeremiah Say](https://greencalculus.com/about/jeremiah-say/) builds and maintains [GreenCalculus](https://greencalculus.com). Found a wrong figure? [Open an issue](https://github.com/greencalculus/greencalculus-methodology/issues) with a link to the source, or use the [contact page](https://greencalculus.com/contact/).
 
----
-
-## Governing standards hierarchy
-
-1. GHG Protocol Corporate Standard (2026 revision)
-2. GHG Protocol Scope 3 Standard (2011, current)
-3. GHG Protocol Land Sector & Removals Standard (2026)
-4. IPCC AR6 (scientific basis, GWP values)
-5. IEA Global Energy Review 2026 (grid factors)
-
----
-
-## How to use the data
-
-**Direct download (JSON):**
-
-https://raw.githubusercontent.com/greencalculus/greencalculus-methodology/main/data/emission-factors.json
-
-**Direct download (CSV):**
-
-https://raw.githubusercontent.com/greencalculus/greencalculus-methodology/main/data/emission-factors.csv
-
-**GWP values:**
-
-https://raw.githubusercontent.com/greencalculus/greencalculus-methodology/main/data/gwp-values.json
-
----
-
-## Dataset version
-
-**Current:** `2026.1` — published 2026-05-10  
-**Next planned:** `2026.2` (Q3 2026) — Scope 3 Categories 6 & 7, expanded grid factors
-
----
-
-## License
-
-MIT License. See [LICENSE](LICENSE).  
-If you use this methodology in research or reporting, please cite via
-the [CITATION.cff](CITATION.cff) file.
-
----
-
-## About GreenCalculus
-
-[GreenCalculus.com](https://greencalculus.com) is the traceable reference layer for
-corporate carbon accounting — high-precision calculators built for sustainability
-officers, engineers, and corporate compliance teams, every result traceable to a
-published factor and a named standard.
-
-**Built and maintained by [Jeremiah Say](https://greencalculus.com/about/jeremiah-say/)**
-— Lead Systems Architect · GHG Protocol · IPCC AR6 · CSRD/ESRS E1 · SBTi · PCAF
+GreenCalculus is independent. It is not affiliated with WRI, WBCSD, the IPCC or any publisher named here.

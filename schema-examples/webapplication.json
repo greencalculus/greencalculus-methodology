@@ -3,7 +3,7 @@
     "title": "WebApplication JSON-LD Template — GreenCalculus",
     "description": "Schema.org WebApplication structured data template for carbon calculators. Copy and adapt for each calculator page.",
     "docs": "https://schema.org/WebApplication",
-    "greencalculus_reference": "https://greencalculus.com/methodology/schema/"
+    "greencalculus_reference": "https://greencalculus.com/calculators/"
   },
   "@context": "https://schema.org",
   "@type": "WebApplication",

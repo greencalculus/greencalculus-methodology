@@ -1,57 +1,14 @@
-# GHG Protocol Land Sector and Removals Standard (2026) — GreenCalculus Alignment
+# GHG Protocol Land Sector and Removals Standard
 
-**Standard:** GHG Protocol Land Sector and Removals Standard  
-**Administered by:** WRI / WBCSD  
-**Published:** 30 January 2026  
-**Standard URL:** https://ghgprotocol.org/land-sector-and-removals-guidance  
-**GreenCalculus stack layer:** Layer 1 — Core Accounting Framework
+**Edition:** Version 1.1, 30 June 2026 (version 1.0 came out in January 2026). **Takes effect:** 1 January 2027. **Publishers:** WRI and WBCSD.
 
----
+What matters most when you use a land or removals calculator:
 
-## Why this standard matters
+- It covers agriculture and CO₂ removal technologies. **Forestry is outside version 1.**
+- It is an inventory standard. It does not certify or verify carbon credits.
+- Land emissions, removals and gross biogenic CO₂ are reported as separate lines. A removal is never hidden inside an emissions total.
+- Reporting removals is optional. If you do, they must meet its traceability, data and permanence rules.
 
-The Land Sector and Removals Standard (LSR 2026) is the first
-GHG Protocol standard to formally address:
+Full page: [greencalculus.com/standards/ghg-protocol-land-sector-removals-2026](https://greencalculus.com/standards/ghg-protocol-land-sector-removals-2026/)
 
-- Agricultural land management emissions and removals
-- Biological carbon removal (afforestation, reforestation, soil carbon)
-- Permanence and reversal risk for land-based carbon credits
-- Additionality assessment for removal claims
-
-It was published 30 January 2026 and supersedes earlier land-sector
-guidance scattered across GHG Protocol supplementary materials.
-
----
-
-## How GreenCalculus applies it
-
-### Agricultural calculators
-Land management emission factors follow LSR 2026 Annex tables
-where available, falling back to IPCC 2006 Guidelines Tier 1
-defaults for regions not covered by LSR 2026.
-
-### Carbon removal calculators
-GreenCalculus applies the LSR 2026 three-part test for removal claims:
-
-1. **Permanence** — removal must be secured for ≥ 100 years or
-   a reversal buffer applied
-2. **Additionality** — removal must exceed national/regional baseline
-3. **Leakage** — displacement of emissions to other areas assessed
-
-Results from removal calculators are displayed as gross removals.
-Netting against Scope 1/2/3 emissions is not performed automatically
-— users must apply netting rules per their reporting framework.
-
----
-
-## Key documents
-
-| Document | URL |
-|---|---|
-| LSR Standard (full text) | https://ghgprotocol.org/land-sector-and-removals-guidance |
-| GHG Protocol land sector resources | https://ghgprotocol.org/land-sector-guidance |
-
----
-
-*Published 30 January 2026. GreenCalculus adopted LSR 2026 from
-dataset version 2026.1. Not an official WRI/WBCSD publication.*
+*Not a WRI or WBCSD publication.*

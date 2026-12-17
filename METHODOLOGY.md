@@ -1,186 +1,53 @@
-# GreenCalculus Methodology — Formal Reference
+# GreenCalculus methodology
 
-**Version:** 2026.1  
-**Published:** 2026-05-10  
-**Author:** Jeremiah Say, Lead Systems Architect, GreenCalculus  
-**License:** See LICENSE  
-**Canonical URL:** https://greencalculus.com/methodology/
+**Version:** 2026.2 · **Published:** 17 December 2026 · **Author:** [Jeremiah Say](https://greencalculus.com/about/jeremiah-say/)
 
----
+The rules shared by GreenCalculus carbon calculators. Formulas, boundaries and sources for each one are on its own page: [greencalculus.com/methodology](https://greencalculus.com/methodology/).
 
-## 1. Scope and Purpose
+## 1. Standards
 
-This document defines the calculation methodology underpinning all
-GreenCalculus carbon and environmental calculators. It is intended
-as a citable reference for sustainability officers, CSRD compliance
-teams, academic researchers, and ESG auditors who require transparency
-into the mathematical and scientific basis of GreenCalculus outputs.
+| Standard | Edition we use | Our page |
+|---|---|---|
+| GHG Protocol Corporate Standard | Revised Edition, 2004 (still the current one) | [Corporate Standard](https://greencalculus.com/standards/ghg-protocol-corporate-standard/) |
+| GHG Protocol Scope 2 Guidance | 2015 | [Scope 2 Guidance](https://greencalculus.com/standards/ghg-protocol-scope-2-guidance/) |
+| GHG Protocol Scope 3 Standard | 2011 | [Scope 3 Standard](https://greencalculus.com/standards/ghg-protocol-scope-3-standard/) |
+| GHG Protocol Land Sector and Removals Standard | Version 1.1, June 2026; takes effect 1 January 2027 | [Land Sector and Removals](https://greencalculus.com/standards/ghg-protocol-land-sector-removals-2026/) |
+| IPCC Assessment Reports | AR5 and AR6, see section 3 | [IPCC AR6](https://greencalculus.com/standards/ipcc-ar6/) |
 
-All calculators on GreenCalculus.com produce results in tonnes of
-CO₂ equivalent (tCO₂e) unless explicitly stated otherwise.
+## 2. The calculation
 
----
+```
+emissions (kg CO2e) = activity data × emission factor
+```
 
-## 2. Governing Standards
+- **Activity data** is what was used: litres, kWh, tonnes, kilometres or money spent.
+- **The emission factor** is kg CO₂e for one unit of it. Its unit has to match the activity data, including gross or net calorific value for fuels.
+- For a single gas, such as a refrigerant leak, the mass of gas is multiplied by its global warming potential. A factor already in CO₂e is never multiplied by one again.
 
-GreenCalculus methodology is grounded in the following authoritative
-standards. Where standards conflict, we apply the hierarchy listed.
+## 3. Global warming potentials
 
-| Priority | Standard | Body | Version |
-|---|---|---|---|
-| 1 | GHG Protocol Corporate Accounting and Reporting Standard | WRI / WBCSD | 2026 revision |
-| 2 | GHG Protocol Scope 3 Standard | WRI / WBCSD | 2011 (current) |
-| 3 | GHG Protocol Land Sector and Removals Standard | WRI / WBCSD | 2026 (published 30 Jan 2026) |
-| 4 | IPCC Sixth Assessment Report (AR6) | IPCC | 2021–2022 |
-| 5 | IEA Global Energy Review | IEA | 2026 |
+Two bases are in use, and mixing them without saying so is a common error.
 
----
+- **A published CO₂e factor keeps the basis its publisher used.** The UK government's 2026 factors use AR5, so ours do too, and the row says so.
+- **Where a calculator converts a gas itself**, it names its basis: AR6 for current science, AR5 where the figures have to line up with the UK factors.
+- **The IPCC corrected AR6 in October 2025** after a calculation error. The API keeps both the 2021 and the corrected values under their own keys, so an older result can still be reproduced.
 
-## 3. Global Warming Potential (GWP) Values
+| Gas, 100-year GWP | AR5 (2013) | AR6 (2021) | AR6, corrected October 2025 |
+|---|---:|---:|---:|
+| Methane, fossil | [28](https://verify.greencalculus.com/gwp.CH4_fossil.ar5_100) | [29.8](https://verify.greencalculus.com/gwp.CH4_fossil.ar6_100) | [28.1](https://verify.greencalculus.com/gwp.CH4_fossil.ar6e_100) |
+| Methane, biogenic | [28](https://verify.greencalculus.com/gwp.CH4_biogenic.ar5_100) | [27.0](https://verify.greencalculus.com/gwp.CH4_biogenic.ar6_100) | [25.3](https://verify.greencalculus.com/gwp.CH4_biogenic.ar6e_100) |
+| Nitrous oxide | [265](https://verify.greencalculus.com/gwp.N2O.ar5_100) | [273](https://verify.greencalculus.com/gwp.N2O.ar6_100) | [267](https://verify.greencalculus.com/gwp.N2O.ar6e_100) |
 
-All GreenCalculus calculators use **IPCC AR6 GWP-100** values for
-converting non-CO₂ gases to CO₂ equivalent. These supersede the
-AR5 values previously used across the industry.
+The AR5 column is without climate-carbon feedback. Some programmes use 30 for fossil methane under AR5, which adds the CO₂ it turns into. Each figure links to its table and page. More gases: [AR6 GWP table](https://greencalculus.com/data/ipcc-ar6-gwp-values/).
 
-| Gas | AR6 GWP-100 | AR5 GWP-100 | Change |
-|---|---|---|---|
-| CO₂ | 1 | 1 | — |
-| CH₄ (fossil) | 29.8 | 25 | +19.2% |
-| CH₄ (biogenic) | 27.9 | 25 | +11.6% |
-| N₂O | 273 | 265 | +3.0% |
-| HFC-134a | 1526 | 1430 | +6.7% |
-| SF₆ | 25,200 | 23,500 | +7.2% |
+## 4. Choosing factors
 
-Source: IPCC AR6 WGI Table 7.SM.7  
-Machine-readable values: `data/gwp-values.json`
+- **Read from the publisher's own document.** Each value records the publication, the place in it and the date it was read.
+- **A country's own agency first for grid electricity**, where it publishes a figure.
+- **Location-based and market-based electricity are separate results**, as the Scope 2 Guidance asks.
+- **Biogenic CO₂ from burning biomass is kept out of the scope 1 total** and shown on its own. Its methane and nitrous oxide are counted, which is why wood chips show a small figure in the worked set.
+- **Upstream (well-to-tank) emissions have their own rows** for scope 3. They are not folded into a combustion factor.
 
----
+## 5. Versions and corrections
 
-## 4. Emission Factor Sources
-
-### 4.1 Stationary Combustion (Scope 1)
-
-Fuel emission factors are sourced from:
-- UK DESNZ/DBET Conversion Factors (2024, updated annually)
-- US EPA Emission Factors for Greenhouse Gas Inventories (2024)
-- IPCC 2006 Guidelines for National Greenhouse Gas Inventories
-
-Factors are expressed as kg CO₂e per unit of fuel consumed (litre,
-tonne, MWh, or m³ depending on fuel type). Both gross calorific
-value (GCV) and net calorific value (NCV) variants are provided
-where the source distinguishes them.
-
-### 4.2 Electricity (Scope 2)
-
-Grid emission factors follow the **market-based** and
-**location-based** dual-reporting approach mandated by the GHG
-Protocol Scope 2 Guidance (2015).
-
-Location-based factors are sourced from:
-- IEA Global Energy Review 2026 (international grids)
-- US EPA eGRID 2023 (US sub-regional grids)
-- UK DESNZ (UK national and regional)
-
-### 4.3 Scope 3 Categories
-
-Scope 3 emission factors follow GHG Protocol Scope 3 Standard
-category definitions (Categories 1–15). Spend-based factors are
-sourced from the UK DESNZ environmentally extended input-output
-(EEIO) tables and the US EPA Supply Chain GHG Emission Factors.
-
----
-
-## 5. Calculation Architecture
-
-### 5.1 Core Formula
-
-All GreenCalculus calculators apply the following base formula:
-
-Emissions (tCO₂e) = Activity Data × Emission Factor × GWP
-
-Where:
-- **Activity Data** = measured quantity (litres, kWh, km, £, etc.)
-- **Emission Factor** = kg CO₂e per unit of activity (sourced per §4)
-- **GWP** = 1 for factors already expressed in CO₂e; otherwise AR6 value
-
-### 5.2 Unit Handling
-
-All internal calculations are performed in SI base units before
-display conversion. Currency-based factors use the year of the
-source dataset; calculators display the base year prominently.
-
-### 5.3 Precision and Rounding
-
-Raw outputs are computed to full floating-point precision.
-Display rounding is applied at the final output step only:
-- Results ≥ 1 tCO₂e: 2 decimal places
-- Results < 1 tCO₂e: 4 decimal places
-- Never round intermediate values
-
----
-
-## 6. Scope Definitions
-
-Following GHG Protocol Corporate Standard:
-
-**Scope 1** — Direct emissions from owned or controlled sources
-(combustion, process emissions, fugitive emissions, company vehicles).
-
-**Scope 2** — Indirect emissions from purchased electricity, steam,
-heat, or cooling.
-
-**Scope 3** — All other indirect emissions in the value chain,
-upstream and downstream (15 categories per GHG Protocol Scope 3 Standard).
-
----
-
-## 7. Land Sector and Carbon Removals
-
-Calculations involving land use change, forestry, or carbon removal
-follow the **GHG Protocol Land Sector and Removals Standard (2026)**.
-This standard was published 30 January 2026 and supersedes previous
-guidance on agricultural land management and biological carbon removal.
-
-Key methodological positions:
-- Permanence risk adjustments applied to all biological removal claims
-- Additionality assessed against national baseline scenarios
-- No netting of removals against Scope 1/2/3 emissions without
-  explicit disclosure
-
----
-
-## 8. Data Provenance and Versioning
-
-Every emission factor in the GreenCalculus dataset carries:
-- Source document name and URL
-- Source publication year
-- GreenCalculus dataset version it entered
-- SHA-256 hash of the source workbook where available
-
-Full machine-readable provenance: `data/emission-factors.json`
-
-Dataset versioning follows **CalVer**: `YYYY.N` (e.g. `2026.1`).
-Breaking changes (factor value changes > 5%) trigger a major version bump.
-
----
-
-## 9. Changelog
-
-See `CHANGELOG.md` for a full record of methodology changes,
-including which calculators were affected by each update.
-
----
-
-## 10. Citation
-
-If you use this methodology in research or reporting, please cite
-using the `CITATION.cff` file in this repository. GitHub renders
-a "Cite this repository" button in the sidebar for one-click
-BibTeX and APA export.
-
----
-
-*GreenCalculus is an independent platform. It is not affiliated with
-WRI, WBCSD, IPCC, or IEA. Standard citations reference the original
-authoritative sources; GreenCalculus applies those standards in its
-calculation engine.*
+Each data release has a version, such as 2026.341, and every API answer says which one it used. Superseded values stay available by version. Changes are on the [site changelog](https://greencalculus.com/changelog/), and the [correction policy](https://greencalculus.com/governance/#correction-feedback-policy) says how we handle a mistake.

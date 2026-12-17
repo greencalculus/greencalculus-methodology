@@ -1,20 +1,19 @@
 cff-version: 1.2.0
-message: "If you use this methodology or emission factor data, please cite it as below."
-type: software
-title: "GreenCalculus Methodology & Emission Factor Dataset"
+message: "To cite a single factor, use its page on verify.greencalculus.com. To cite the methodology, use this."
+type: dataset
+title: "GreenCalculus Methodology and Worked Emission Factor Set"
 abstract: >
-  Formal methodology documentation and curated emission factor datasets
-  for GHG Protocol-aligned carbon accounting. Covers Scope 1, 2, and 3
-  emissions, IPCC AR6 GWP-100 values, and IEA 2026 grid emission factors.
-  Built to support CSRD, SBTi, and GHG Protocol Corporate Standard reporting.
+  The rules behind GreenCalculus carbon calculators, with a small worked set of
+  fuel and grid electricity factors built from the live GreenCalculus API. Each
+  value carries its publisher, source cell, warming basis and licence.
 authors:
   - family-names: Say
     given-names: Jeremiah
-    orcid: ""
+    orcid: "https://orcid.org/0009-0009-2025-7691"
     affiliation: "GreenCalculus"
-version: "2026.1"
-date-released: "2026-05-10"
-url: "https://greencalculus.com"
+version: "2026.2"
+date-released: "2026-12-17"
+url: "https://greencalculus.com/methodology/"
 repository-code: "https://github.com/greencalculus/greencalculus-methodology"
 license: MIT
 keywords:
@@ -41,8 +40,3 @@ references:
     authors:
       - name: "Intergovernmental Panel on Climate Change"
     url: "https://www.ipcc.ch/assessment-report/ar6/"
-  - type: report
-    title: "IEA Global Energy Review 2026"
-    authors:
-      - name: "International Energy Agency"
-    url: "https://www.iea.org"
