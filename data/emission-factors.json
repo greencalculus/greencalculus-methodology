@@ -1,8 +1,8 @@
 {
   "_meta": {
     "title": "GreenCalculus methodology: worked factor set",
-    "data_version": "2026.341",
-    "data_updated": "2026-12-15",
+    "data_version": "2026.352",
+    "data_updated": "2026-12-20",
     "generated_from": "https://api.greencalculus.com/v1/factors",
     "licence": "Each value is under its own publisher’s licence, named on its row. The arrangement is MIT.",
     "note": "A small set that illustrates the method. The full corpus is in the API."
@@ -227,7 +227,7 @@
       "factor_unit": "kg CO2 per kWh",
       "gwp_basis": "CO2 only",
       "source": "CO2-Emissionen pro Kilowattstunde Strom 2025 nur leicht gesunken (UBA topic page, 23 March 2026), with the series in \"Entwicklung der spezifischen Treibhausgas-Emissionen des deutschen Strommix in den Jahren 1990 - 2025\" — Umweltbundesamt (UBA, German Environment Agency)",
-      "source_cell": "UBA topic page dated 23.03.2026: per kWh of electricity consumed in Germany, 344 g CO2 in 2025, 353 in 2024 and 379 in 2023. Data sources section: 1990-2023 from UBA emissions reporting, 2024 provisional, 2025 estimated. Value adopted = 2024 (353 g/kWh = 0.353 kg/kWh).",
+      "source_cell": "UBA topic page dated 23.03.2026: per kWh of electricity consumed in Germany, 344 g CO2 in 2025, 353 in 2024 and 379 in 2023. Data sources section: 1990-2023 from UBA emissions reporting, 2024 provisional. Value adopted = 2024 (353 g/kWh = 0.353 kg/kWh).",
       "retrieved": "2026-11-13",
       "licence": "UBA data: free use under section 12a EGovG with source credit; UBA texts: CC BY-NC-ND 4.0",
       "api_key": "grid.deu.electricity.location_based",
@@ -272,7 +272,7 @@
       "factor_unit": "kg CO2 per kWh",
       "gwp_basis": "CO2 only",
       "source": "Singapore Energy Statistics 2026, Chapter 2 (Energy Transformation), Emission Factors: Grid Emission Factor — Energy Market Authority of Singapore (EMA)",
-      "source_cell": "SES 2026 Chapter 2, section 'Emission Factors', chart 'Grid Emission Factor and Build Margin Emission Factor' (kg CO2/kWh), series 'Grid Emission Factor', point 2025 = 0.404 (read from the chart tooltip 2026-11-13; 2024 = about 0.401, Build Margin 2025 = about 0.389). Same series is in the page's Tabular Data XLSX.",
+      "source_cell": "SES 2026 Chapter 2, section 'Emission Factors', chart 'Grid Emission Factor and Build Margin Emission Factor' (kg CO2/kWh), series 'Grid Emission Factor', point 2025 = 0.404 (read from the chart tooltip 2026-11-13). Same series is in the page's Tabular Data XLSX.",
       "retrieved": "2026-11-13",
       "licence": "EMA Terms of Use of Datasets (Singapore Open Data Licence v1.0 terms)",
       "api_key": "grid.sgp.electricity.location_based",

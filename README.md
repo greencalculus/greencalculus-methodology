@@ -21,7 +21,7 @@
 Open any row to see the publisher, the exact cell or page it was read from and its licence.
 
 <!-- factors:start -->
-Data version 2026.341, updated 2026-12-15.
+Data version 2026.352, updated 2026-12-20.
 
 **Fuels burned in the UK (scope 1)**
 
